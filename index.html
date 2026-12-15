@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cragg Farm beef order</title>
+<meta name="claude:search" content="An order form for native Hereford beef from a small farm, with ten cuts in two delivery batches. Customers choose quantities from dropdowns, see a running total, add their delivery details and send the order as a WhatsApp message. Deep red header band, white form cards and a sticky total bar, like a farm shop order sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141010);--ink:light-dark(#1d1512,#f3ece8);--soft:light-dark(#6b5c56,#b9aaa4);--red:#8c2414;--redt:light-dark(#8c2414,#ff9b85);--card:light-dark(#faf6f4,#1f1817);--line:light-dark(#e7ddd9,#3a2e2b);--xmas:light-dark(#fbe9e5,#3a1a14);--green:light-dark(#2f6b2f,#8fd18f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+input,select,textarea{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--red);color:#fff}
+header h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+header p{margin:.6em 0 0;max-width:60ch;color:#f6dcd5}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:20px;font-weight:600}
+.facts span{display:block;font-weight:400;color:#f6dcd5;font-size:14px}
+</style>
+<header class="band"><div class="wrap">
+  <h1>Cragg Farm beef order</h1>
+  <p>Native Hereford beef, raised on pasture and hay. Choose what you'd like below, check your total, then send your order to us on WhatsApp.</p>
+  <div class="facts">
+    <div><span>Orders close</span>Sunday 20 December 2026</div>
+    <div><span>Christmas cuts delivered</span>On or before Tue 22 December</div>
+    <div><span>January cuts delivered</span>Week of Mon 4 January 2027</div>
+  </div>
+</div></header>
+
+<style>
+section.batch{border-radius:14px;padding:clamp(16px,3vw,28px);margin-top:24px;background:var(--card);border:1px solid var(--line)}
+section.xmas{background:var(--xmas);border:2px solid var(--red)}
+.batch h2{font-size:clamp(24px,4vw,32px)}
+.xmas h2{color:var(--redt)}
+.when{margin:.4em 0 14px;color:var(--soft)}
+.tag{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;border-radius:99px;padding:3px 12px;margin-bottom:10px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:6px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.item b{display:block}
+.item small{color:var(--soft);font-size:14px}
+.item .line{grid-column:1/-1;text-align:right;font-size:14px;color:var(--soft);margin-top:-4px}
+.item .line:empty{display:none}
+.sub{display:flex;justify-content:space-between;font-weight:600;padding-top:12px;border-top:2px solid var(--line)}
+</style>
+<main class="band" style="padding-top:8px"><div class="wrap">
+  <form id="f" novalidate>
+  <section class="batch xmas">
+    <span class="tag">Ready before Christmas</span>
+    <h2>Christmas cuts</h2>
+    <p class="when">Delivered on or before Tuesday 22 December 2026.</p>
+    <div id="b1"></div>
+    <div class="sub"><span>Christmas subtotal</span><span id="s1">£0.00</span></div>
+  </section>
+  <section class="batch">
+    <h2>January cuts</h2>
+    <p class="when">Delivered in the week beginning Monday 4 January 2027.</p>
+    <div id="b2"></div>
+    <div class="sub"><span>January subtotal</span><span id="s2">£0.00</span></div>
+  </section>
+
+<style>
+.det{margin-top:24px}
+.det h2{font-size:clamp(24px,4vw,32px);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+label{display:block;font-weight:600;font-size:15px}
+label input,label select,label textarea{margin-top:6px;font-weight:400}
+.full{grid-column:1/-1}
+.req{color:var(--redt)}
+.checks{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:8px;font-weight:400}
+.checks label{display:flex;align-items:center;gap:8px;font-weight:400;min-height:44px}
+.checks input{width:22px;height:22px;min-height:0;margin:0}
+.hidden{display:none}
+.note{color:var(--soft);font-size:14px;margin-top:18px}
+</style>
+  <section class="det">
+    <h2>Your details</h2>
+    <div class="grid">
+      <label>Name <span class="req">*</span><input id="name" autocomplete="name" required></label>
+      <label>Phone number <span class="req">*</span><input id="phone" type="tel" autocomplete="tel" required></label>
+      <label class="full">Delivery address <span class="req">*</span><textarea id="addr" rows="3" autocomplete="street-address" required></textarea></label>
+      <label>Email (optional)<input id="email" type="email" autocomplete="email"></label>
+      <div><label>How should we contact you?</label>
+        <div class="checks" id="contact">
+          <label><input type="checkbox" value="WhatsApp" checked> WhatsApp</label>
+          <label><input type="checkbox" value="Phone"> Phone</label>
+          <label><input type="checkbox" value="Email"> Email</label>
+        </div></div>
+      <label class="full">Delivery notes or questions (optional)<textarea id="notes" rows="3" placeholder="For example, where to leave your order if you're out"></textarea></label>
+    </div>
+    <p class="note">Pack weights are approximate. If your order includes Christmas and January cuts, it comes in two deliveries. We'll confirm your order, delivery time and payment details by message.</p>
+  </section>
+  </form>
+</div></main>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--red);color:#fff;padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px));z-index:5}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.tot{font-family:Archivo,Inter,sans-serif;font-size:clamp(24px,4vw,32px);font-weight:800}
+.tot small{display:block;font:14px Inter,sans-serif;color:#f6dcd5}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:99px;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:Inter,sans-serif}
+.go{background:#fff;color:var(--red)}
+.cp{background:transparent;color:#fff;border:2px solid #f6dcd5}
+#msg{flex-basis:100%;font-size:14px;color:#fff;margin:0}
+#msg:empty{display:none}
+</style>
+<div class="bar"><div class="wrap">
+  <div class="tot"><small>Order total</small><span id="tot">£0.00</span></div>
+  <div class="btns">
+    <button type="button" class="btn cp" id="copy">Copy order</button>
+    <a class="btn go" id="send" href="https://wa.me/447855420078" target="_blank" rel="noopener">Send order on WhatsApp</a>
+  </div>
+  <p id="msg" role="status"></p>
+</div></div>
+
+<script>
+{
+const NUM = '447855420078';
+const items = [
+  {id:'ribeye', b:1, n:'Ribeye steaks', p:'2 × 250g', price:21.50, kg:43.00},
+  {id:'braise', b:1, n:'Braising steak', p:'500g pack', price:8.00, kg:16.00},
+  {id:'diced', b:1, n:'Diced stewing steak', p:'500g pack', price:8.00, kg:16.00},
+  {id:'brisket', b:1, n:'Brisket joint, boned & rolled', p:'about 1.5kg', price:26.50, kg:17.67},
+  {id:'mince', b:1, n:'Mince', p:'500g pack', price:7.00, kg:14.00},
+  {id:'topside', b:2, n:'Topside joint', p:'about 1.5kg', price:32.50, kg:21.67},
+  {id:'silver', b:2, n:'Silverside joint', p:'about 1.5kg', price:28.50, kg:19.00},
+  {id:'sirloin', b:2, n:'Sirloin steaks', p:'2 steaks, about 400g', price:15.50, kg:38.75},
+  {id:'rump', b:2, n:'Rump steaks', p:'2 steaks, about 500g', price:15.00, kg:30.00},
+  {id:'fillet', b:2, n:'Fillet steak', p:'about 200g', price:12.50, kg:62.50}
+];
+const gbp = v => '£' + v.toFixed(2);
+const opts = Array.from({length:11}, (_, i) => `<option value="${i}">${i}</option>`).join('');
+for (const b of [1, 2]) {
+  document.getElementById('b' + b).innerHTML = items.filter(x => x.b === b).map(x => `
+    <div class="item">
+      <div><b>${x.n}</b><small>${x.p} · ${gbp(x.price)} each (${gbp(x.kg)}/kg)</small></div>
+      <select id="q-${x.id}" aria-label="Number of packs: ${x.n}">${opts}</select>
+      <div class="line" id="l-${x.id}"></div>
+    </div>`).join('');
+}
+const $ = id => document.getElementById(id);
+const qty = x => +$('q-' + x.id).value;
+let text = '';
+
+function build() {
+  let t = [0, 0, 0];
+  for (const x of items) {
+    const q = qty(x), v = q * x.price;
+    t[x.b] += v;
+    $('l-' + x.id).textContent = q ? `${q} × ${gbp(x.price)} = ${gbp(v)}` : '';
+  }
+  $('s1').textContent = gbp(t[1]);
+  $('s2').textContent = gbp(t[2]);
+  $('tot').textContent = gbp(t[1] + t[2]);
+  const contact = [...document.querySelectorAll('#contact input:checked')].map(c => c.value).join(', ') || 'Not given';
+  const lines = b => items.filter(x => x.b === b && qty(x)).map(x => `${qty(x)} x ${x.n} (${x.p}) @ ${gbp(x.price)} = ${gbp(qty(x) * x.price)}`);
+  const out = ['Cragg Farm beef order', '',
+    'Name: ' + $('name').value.trim(), 'Phone: ' + $('phone').value.trim(),
+    'Address: ' + $('addr').value.trim().replace(/\s*\n\s*/g, ', ')];
+  if ($('email').value.trim()) out.push('Email: ' + $('email').value.trim());
+  out.push('Contact by: ' + contact);
+  if (t[1]) out.push('', 'CHRISTMAS CUTS (delivery by Tue 22 Dec)', ...lines(1), 'Christmas subtotal: ' + gbp(t[1]));
+  if (t[2]) out.push('', 'JANUARY CUTS (week of Mon 4 Jan)', ...lines(2), 'January subtotal: ' + gbp(t[2]));
+  out.push('', 'ORDER TOTAL: ' + gbp(t[1] + t[2]));
+  if ($('notes').value.trim()) out.push('', 'Notes: ' + $('notes').value.trim());
+  text = out.join('\n');
+  $('send').href = `https://wa.me/${NUM}?text=${encodeURIComponent(text)}`;
+  return t[1] + t[2];
+}
+
+function check() {
+  const miss = [];
+  if (!build()) miss.push('at least one item');
+  if (!$('name').value.trim()) miss.push('your name');
+  if (!$('phone').value.trim()) miss.push('your phone number');
+  if (!$('addr').value.trim()) miss.push('your delivery address');
+  $('msg').textContent = miss.length ? 'Please add ' + miss.join(', ') + '.' : '';
+  return !miss.length;
+}
+
+$('f').addEventListener('input', () => { build(); if ($('msg').textContent) check(); });
+$('f').addEventListener('change', build);
+$('f').addEventListener('submit', e => e.preventDefault());
+$('send').addEventListener('click', e => { if (!check()) e.preventDefault(); });
+$('copy').addEventListener('click', async () => {
+  if (!check()) return;
+  try { await navigator.clipboard.writeText(text); $('msg').textContent = 'Order copied. Paste it into a WhatsApp message to 07855 420078.'; }
+  catch { $('msg').textContent = 'Copy didn\'t work here. Please use the WhatsApp button, or message 07855 420078.'; }
+});
+
+const fields = ['name', 'phone', 'addr', 'email', 'notes', ...items.map(x => 'q-' + x.id)];
+function snap() { const s = {}; for (const f of fields) s[f] = $(f).value; s.contact = [...document.querySelectorAll('#contact input')].map(c => c.checked); return s; }
+function start(d) {
+  for (const f of fields) if (d && d[f] != null) $(f).value = d[f];
+  if (d && d.contact) document.querySelectorAll('#contact input').forEach((c, i) => c.checked = !!d.contact[i]);
+  build();
+}
+window.claude?.hot?.snapshot?.(snap);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
